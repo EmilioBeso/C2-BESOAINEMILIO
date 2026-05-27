@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Evento {
+  id            Int           @id @default(autoincrement())
+  titulo        String        @db.VarChar(150)
+  fecha         DateTime
+  lugar         String        @db.VarChar(200)
+  imagen        String        @db.VarChar(500)
+  valor         Int
+  inscripciones Inscripcion[]
+}
+
+model Inscripcion {
+  id       Int    @id @default(autoincrement())
+  nombre   String @db.VarChar(100)
+  email    String @db.VarChar(150)
+  eventoId Int
+  evento   Evento @relation(fields: [eventoId], references: [id], onDelete: Cascade)
+
+  @@index([eventoId])
+}
